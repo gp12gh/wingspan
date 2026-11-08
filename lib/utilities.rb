@@ -27,6 +27,7 @@ def template_text(site)
   contact_email = site.config.get(:contact_email)
   File.read(filespec)
       .sub('{title}', title_text)
+      .sub('{css_version}', Time.now.to_i.to_s)
       .gsub('{contact_email}', contact_email)
 end
 
