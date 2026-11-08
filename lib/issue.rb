@@ -2,7 +2,7 @@
 
 # One issue of the printed newsletter, containing many articles
 class Issue
-  attr_reader :number, :site, :hidden
+  attr_reader :number, :site, :stable
 
   def initialize(manifest_line:, site:)
     @site = site
@@ -19,7 +19,7 @@ class Issue
 
   def parse_manifest_line(manifest_line)
     # 104 Spring 2023 #D9E4F9 Muslin Moth by John Kelf # Sample new format
-    md = /^([0-9-]+)\s+([^#]+)(#\h+)\s+(.*)$/.match(manifest_line)
+    md = /^([0-9]+)\s+([^#]+)(#\h+)\s+(.*)$/.match(manifest_line)
     if md
       do_match_data(md)
     else
@@ -28,8 +28,8 @@ class Issue
   end
 
   def do_match_data(md)
-    @hidden = md[1].start_with?('-') # future issue, generated but not yet linked
-    @number = @hidden ? md[1][1..] : md[1]
+    @stable = md[1].start_with?('0') # Suppress output if marked
+    @number = @stable ? md[1][1..] : md[1]
     @date = md[2].strip
     @color = md[3]
     @photo = md[4]

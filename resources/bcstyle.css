@@ -1,13 +1,13 @@
-/* 
+/*
   Style sheet for Butterfly Conservation Branch newsletter.
   Copyright © 2025-2026 Graham Phillips.
 */
 
 :root {
-  --color-bg: #f0f8ff; /* Sides of very big screens */
+  --color-bg: #edf6ff; /* Sides of very big screens */
   --color-main: #f8fcff; /* Main content */
   --color-accent: darkgreen;
-  --color-light: lightgray; 
+  --color-light: lightgray;
   --color-link: #333;
   --color-link-bg: #d4d4d8;
   --color-link-hover-bg: #eef;
@@ -94,10 +94,10 @@ h6 {
 }
 
 p, h4, h5, h6, li, td, th {
-  line-height: 1.45;
+  line-height: 1.4;
   margin: 0.85em 0;
   padding: 0;
-  font-size: clamp(1rem, .8rem + 1vw, 1.3rem);
+  font-size: clamp(1.1rem, .8rem + 1vw, 1.3rem);
 }
 
 p.error {
@@ -238,6 +238,7 @@ hr {
 a.plain {
   background-color: transparent;
   color: #00d;
+  text-decoration: none;
   border: none;
   margin: 0;
   padding: 0;
@@ -251,13 +252,13 @@ a.buttony {
   background-color: var(--color-link-bg);
   color: var(--color-link);
   font-family: var(--font-heading);
+  font-size: 1rem;
   text-decoration: none;
   border-radius: 4px;
   border: 1px solid;
   border-color: #ccc #333 #333 #ccc;
   padding: 0px 0.5em;
   margin: 0.1rem 0.35rem 0.1rem 0;
-  font-size: 1rem;
 }
 
 a.buttony:hover {
@@ -265,11 +266,11 @@ a.buttony:hover {
 }
 
 a.buttony:focus {
-  outline: 2px dashed #00f;
-  outline-offset: 2px;
+  outline: 1px dashed #00f;
+  outline-offset: 1px;
 }
 
-#x dt a {
+#x dt a { /* Index items */
   color: black;
   text-decoration: none;
 }
@@ -284,7 +285,7 @@ a.buttony:focus {
   text-decoration: underline;
 }
 
-#issues a {
+#issues a { /* Back issues page */
   font-size: 1.1rem;
   padding: 1px 3px;
 }
@@ -297,6 +298,10 @@ a.compact {
 a.neat {
   font-size: 1rem;
   margin-left: 0;
+}
+
+a.petite {
+  font-size: 1rem;
 }
 
 a.oneline {
@@ -314,18 +319,6 @@ a.crosslink { /* should contain one character only, such as > */
   border-color: #ccc #333 #333 #ccc;
   padding: 0px 0.5em;
   margin: 0.1rem 0.35rem;
-}
-
-a.petite {
-  font-size: 1rem;
-}
-
-a.download {  /*********unused ??? ************/
-  /**********
-  font-size: 80%;
-  padding: .1rem 0.25rem .15rem;
-  margin: 0;
-  ****************/
 }
 
 a.floaty {
@@ -349,7 +342,6 @@ a[target=_blank]:after {
 
 ol.toc, ol.toc {
   list-style-type: square;
-  /*font-size: clamp(1.05rem, 0.6rem + 1vw, 1.4rem); */
   font-size: 1.2rem;
   margin: 0 0 0 1.5rem;
   padding: 0;
@@ -416,7 +408,6 @@ ol.toc a:hover {
 }
 
 #header1 {
-  /* flex-grow: 1; */
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
@@ -453,13 +444,6 @@ ol.toc a:hover {
 #c #issues {
   text-align: right;
 }
-
-/****************
-#c #issues a {
-  font-size: 1rem;
-  padding: 0 .3em 1px .5em;
-}
-****************/
 
 #endlinks {
   clear: both;
@@ -532,7 +516,6 @@ table.indented td, table.indented th {
 
 table.tight td {
   font-size: small;
-  
 }
 
 td {
@@ -583,7 +566,6 @@ caption {
   vertical-align: middle;
   width: 110px;
   margin-right: 1em;
-  /* width: 50%; */
   aspect-ratio: 4/3;
   object-fit: cover;
 }
@@ -642,63 +624,6 @@ figure {
   margin-bottom: 1rem;
 }
 
-figure.w30 {
-  width: 34%;
-}
-
-figure.w70 {
-  width: 70%;
-}
-
-figure.w80 {
-  width: 80%;
-}
-
-figure.widest {
-  width: 100%;
-}
-
-figure.smallest {
-  width: 20%;
-}
-
-figure.fl {
-  float: left;
-  max-width: 49.6%;
-  margin-right: .4%;
-}
-
-figure.fr {
-  float: right;
-  max-width: 49.6%;
-  margin-left: .4%;
-}
-
-figure.fl40 {
-  float: left;
-  width: 38%;
-  margin: 0 2% 1em 0;
-  padding-top: .5rem;
-}
-
-figure.fr40 {
-  float: right;
-  width: 38%;
-  margin: 0 0 1em 2%;
-  padding-top: .5rem;
-}
-
-figure.bigfr {
-  float: right;
-  width: 70%;
-  margin-left: 1rem;
-}
-
-figure.shape-wrap {
-  float: right;
-  shape-image-threshold: 0.5;
-  shape-margin: 8px;
-}
 
 figure img {
   margin: 0;
@@ -715,6 +640,20 @@ figure.norm figcaption {
   font-style: normal;
 }
 
+img.shape-wrap { /* Relies on Javascript to insert the URL of the shape image */
+  shape-image-threshold: 0.5;
+  shape-margin: 8px;
+}
+
+img.shape-left {
+  float: left;
+  margin-right: .8em;
+}
+
+img.shape-right {
+  float: right;
+  margin-left: .8em;
+}
 
 
 /* =========================
@@ -746,6 +685,82 @@ figure.norm figcaption {
   background-color: #ddd;
 }
 
+.down2 {
+  margin-top: 3.5em;
+}
+
+.down3 {
+  margin-top: 5em;
+}
+
+.w30 {
+  width: 34%;
+}
+
+.w70 {
+  width: 70%;
+}
+
+.w80 {
+  width: 80%;
+}
+
+.widest {
+  width: 100%;
+}
+
+.smallest {
+  width: 20%;
+}
+
+.fl {
+  float: left;
+  max-width: 49.6%;
+  margin-right: .4%;
+}
+
+.fr {
+  float: right;
+  max-width: 49.6%;
+  margin-left: .4%;
+}
+
+.fl40 {
+  float: left;
+  width: 38%;
+  margin: 0 2% 1em 0;
+  padding-top: .5rem;
+}
+
+.fr40 {
+  float: right;
+  width: 38%;
+  margin: 0 0 1em 2%;
+  padding-top: .5rem;
+}
+
+.bigfr {
+  float: right;
+  width: 70%;
+  margin-left: 1rem;
+}
+
+.up1 {
+  margin-top: -.8em;
+}
+
+.up2 {
+  margin-top: -2em;
+}
+
+.rot2 {
+  transform: rotate(-2deg);
+}
+
+.spaceright {
+  padding-right: 1rem;
+}
+
 .topcap {
   display: table;
 }
@@ -773,11 +788,15 @@ span.issuenumber {
 }
 
 
+
 /* =========================
    Media Queries
 ========================= */
 
 @media (max-width: 600px) {
+  p, h4, h5, h6, li, td, th {
+    line-height: 1.5;
+  }
   figure,
   figure.fl,
   figure.fr,
@@ -795,6 +814,16 @@ span.issuenumber {
   figure.fl40,
   figure.fr40 {
     width: 55%;
+  }
+  img.shape-wrap {
+    width: 45%;
+    margin-right: 0;
+  }
+  .down2 {
+    margin-top: 5em;
+  }
+  .down3 {
+    margin-top: 7.5em;
   }
   footer {
     display: block;

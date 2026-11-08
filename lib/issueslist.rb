@@ -16,7 +16,8 @@ class Issueslist
   end
 
   def visible_issues
-    @issues.reject(&:hidden)
+    #@issues.reject(&:hidden)
+    @issues
   end
 
   def locate_issue(number)

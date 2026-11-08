@@ -22,7 +22,8 @@ class Article
     folder = @issue.site.config.get(:folder_output)
     dirname = File.join(folder, slug)
     ensure_dir(dirname)
-    File.write(File.join(dirname, 'index.html'), make_page)
+    pg = make_page
+    File.write(File.join(dirname, 'index.html'), pg) unless @issue.stable
   end
 
   def author_c

@@ -75,8 +75,11 @@ class Site
     filename = 'bcstyle.css'
     filespec_in = File.join(@config.get(:folder_source), filename)
     filespec_out = File.join(@config.get(:folder_output), filename)
+    filespec_backup = filespec_in.clone.insert(-5, Time.now.to_i.to_s)
+    FileUtils.cp(filespec_out, filespec_backup)
     FileUtils.cp(filespec_in, filespec_out)
-    puts Time.now.strftime('%H:%M')
+    puts "Copied #{filespec_out} to #{filespec_backup}"
+    puts "Copied #{filespec_in} to #{filespec_out}"
   end
 
   def build_whole_site
@@ -97,6 +100,8 @@ class Site
     case slug
     when 'bcstyle'
       copy_css
+    when /bcstyle\d+/
+      # ignore
     when 'manifest'
       build
     else
