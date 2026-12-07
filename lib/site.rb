@@ -82,12 +82,20 @@ class Site
     puts "Copied #{filespec_in} to #{filespec_out}"
   end
 
+  def copy_js
+    filename = 'bc.js'
+    filespec_in = File.join(@config.get(:folder_source), filename)
+    filespec_out = File.join(@config.get(:folder_output), filename)
+    FileUtils.cp(filespec_in, filespec_out)
+  end
+
   def build_whole_site
     @issues.build_all
     make_issues_page
     Index.new(self, false).make_index_page
     Index.new(self, true).make_index_page
     copy_css
+    copy_js
   end
 
   def make_issues_page

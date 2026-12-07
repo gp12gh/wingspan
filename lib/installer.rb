@@ -41,6 +41,7 @@ class Installer
 
   COPY_TO_SOURCE = %w[
     bcstyle.css
+    bc.js
     manifest.txt
     template.txt
   ].freeze
